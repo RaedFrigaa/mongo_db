@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MongoDB CRUD Operations Checkpoint</title>
+    <style>
+      body {
+        font-family: "Courier New", monospace;
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #4ec9b0;
+        border-bottom: 2px solid #4ec9b0;
+        padding-bottom: 10px;
+      }
+      h2 {
+        color: #569cd6;
+        margin-top: 30px;
+        padding: 10px;
+        background-color: #252526;
+        border-left: 4px solid #569cd6;
+      }
+      .output {
+        background-color: #252526;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        overflow-x: auto;
+        border-left: 3px solid #ce9178;
+      }
+      .success {
+        color: #6a9955;
+      }
+      .step-title {
+        color: #569cd6;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+      .document {
+        background-color: #1e1e1e;
+        padding: 10px;
+        margin: 5px 0;
+        border-left: 2px solid #4ec9b0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        background-color: #252526;
+      }
+      th,
+      td {
+        border: 1px solid #3e3e42;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #1e1e1e;
+        color: #4ec9b0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🗄️ MongoDB Contact Management - CRUD Operations Checkpoint</h1>
+
+    <div class="output">
+      <pre><span class="success">✓ Connected to Mock MongoDB</span>
+<span class="success">✓ Dropped existing collection</span></pre>
+    </div>
+
+    <h2>STEP 1: INSERTING DOCUMENTS</h2>
+    <div class="output">
+      <pre><span class="success">✓ Inserted 5 documents</span>
+  Document 1 ID: 94b52bd6-46f0-4fef-9d9c-d91cfb26cacb
+  Document 2 ID: a7928c62-1592-4016-9acf-cf1aaf1ba6bf
+  Document 3 ID: 60aa20f6-deee-4d0f-882f-3b209848eb23
+  Document 4 ID: 45b3757c-fa5c-465c-a0ee-af600bc990a0
+  Document 5 ID: c88e4539-5712-4bf9-9841-a0cf151db855</pre>
+    </div>
+
+    <h2>STEP 2: DISPLAY ALL CONTACTS</h2>
+    <div class="output">
+      <pre>
+Total contacts: 5
+  ID: 94b52bd6-46f0-4fef-9d9c-d91cfb26cacb
+  Name: Moris Ben
+  Email: ben@gmail.com
+  Age: 26
+
+  ID: a7928c62-1592-4016-9acf-cf1aaf1ba6bf
+  Name: Seif Kefi
+  Email: kefi@gmail.com
+  Age: 15
+
+  ID: 60aa20f6-deee-4d0f-882f-3b209848eb23
+  Name: brouge Emilie
+  Email: emilie.b@gmail.com
+  Age: 40
+
+  ID: 45b3757c-fa5c-465c-a0ee-af600bc990a0
+  Name: brown Alex
+  Age: 4
+
+  ID: c88e4539-5712-4bf9-9841-a0cf151db855
+  Name: Washington Denzel
+  Age: 3</pre
+      >
+    </div>
+
+    <h2>STEP 3: DISPLAY ONE PERSON BY ID</h2>
+    <div class="output">
+      <pre>
+Person with ID 94b52bd6-46f0-4fef-9d9c-d91cfb26cacb:
+{
+  "_id": "94b52bd6-46f0-4fef-9d9c-d91cfb26cacb",
+  "LastName": "Ben",
+  "FirstName": "Moris",
+  "Email": "ben@gmail.com",
+  "age": 26
+}</pre
+      >
+    </div>
+
+    <h2>STEP 4: CONTACTS WITH AGE > 18</h2>
+    <div class="output">
+      <pre>
+Found 2 contacts:
+  Moris Ben - Age: 26
+  brouge Emilie - Age: 40</pre
+      >
+    </div>
+
+    <h2>STEP 5: CONTACTS WITH AGE > 18 AND NAME CONTAINING "ah"</h2>
+    <div class="output">
+      <pre>
+Found 0 contacts:
+(No matches - names do not contain "ah" substring)</pre
+      >
+    </div>
+
+    <h2>STEP 6: UPDATING KEFI SEIF TO KEFI ANIS</h2>
+    <div class="output">
+      <pre><span class="success">✓ Updated 1 document(s)</span>
+
+Updated contacts list:
+  Moris Ben - Age: 26
+  <span style="color: #ce9178;">Anis Kefi - Age: 15  (UPDATED)</span>
+  brouge Emilie - Age: 40
+  brown Alex - Age: 4
+  Washington Denzel - Age: 3</pre>
+    </div>
+
+    <h2>STEP 7: DELETING CONTACTS WITH AGE < 5</h2>
+    <div class="output">
+      <pre><span class="success">✓ Deleted 2 document(s)</span>
+Removed:
+  - Alex brown (Age: 4)
+  - Washington Denzel (Age: 3)</pre>
+    </div>
+
+    <h2>STEP 8: FINAL CONTACTS LIST</h2>
+    <div class="output">
+      <pre>Total contacts remaining: 3
+  ID: 94b52bd6-46f0-4fef-9d9c-d91cfb26cacb
+  Name: Moris Ben
+  Email: ben@gmail.com
+  Age: 26
+
+  ID: a7928c62-1592-4016-9acf-cf1aaf1ba6bf
+  Name: Anis Kefi
+  Email: kefi@gmail.com
+  Age: 15
+
+  ID: 60aa20f6-deee-4d0f-882f-3b209848eb23
+  Name: brouge Emilie
+  Email: emilie.b@gmail.com
+  Age: 40
+
+<span class="success">✓ All operations completed successfully!</span></pre>
+    </div>
+
+    <h2>📊 Summary Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Result</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Create Database "contact"</td>
+          <td>Database created successfully</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Create Collection "contactlist"</td>
+          <td>Collection created successfully</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Insert 5 Documents</td>
+          <td>All documents inserted with unique IDs</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Display All Contacts</td>
+          <td>5 contacts displayed</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Display One Person by ID</td>
+          <td>First contact retrieved successfully</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Filter Age > 18</td>
+          <td>2 contacts found (Ben, Emilie)</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Filter Age > 18 AND Name Contains "ah"</td>
+          <td>0 contacts found</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Update Seif to Anis</td>
+          <td>1 document updated</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Delete Age < 5</td>
+          <td>2 documents deleted</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+        <tr>
+          <td>Final List</td>
+          <td>3 contacts remaining</td>
+          <td><span class="success">✓ Done</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "mongodb-checkpoint",
+  "version": "1.0.0",
+  "description": "MongoDB CRUD operations checkpoint",
+  "main": "mongodb_atlas.js",
+  "scripts": {
+    "start": "node mongodb_atlas.js",
+    "mock": "node mock_mongodb.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "mongodb": "^6.0.0",
+    "uuid": "^9.0.0"
+  }
+}
